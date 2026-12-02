@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Préstamos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9; /* Fondo claro */
+            color: #333; /* Texto oscuro */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        h2 {
+            color: #1e90ff; /* Azul tecnológico */
+            text-align: center;
+        }
+
+        form {
+            background-color: #ffffff; /* Fondo blanco */
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra suave */
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+
+        label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        input[type="text"],
+        input[type="date"] {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        input[type="text"]:focus,
+        input[type="date"]:focus {
+            border-color: #1e90ff; /* Azul al enfocar */
+            outline: none;
+            box-shadow: 0 0 5px rgba(30, 144, 255, 0.5);
+        }
+
+        button {
+            background-color: #1e90ff; /* Azul tecnológico */
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #1c86ee; /* Azul más oscuro al pasar el mouse */
+        }
+
+        .btn-ver-registros {
+            background-color: #32cd32; /* Verde para el botón de ver registros */
+            margin-top: 15px;
+        }
+
+        .btn-ver-registros:hover {
+            background-color: #28a828; /* Verde más oscuro */
+        }
+
+        .btn-regresar-home {
+            background-color: #ff6347; /* Rojo para el botón de regreso */
+            color: white;
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            display: inline-block;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-regresar-home:hover {
+            background-color: #e55347; /* Rojo más oscuro */
+        }
+    </style>
+</head>
+<body>
+    <h2>Registrar Préstamo de Libro</h2>
+    <form action="registrar_prestamo.php" method="post">
+        <label for="id_alumno">ID Alumno:</label><br>
+        <input type="text" id="id_alumno" name="id_alumno" required><br><br>
+
+        <label for="id_libro">ID Libro:</label><br>
+        <input type="text" id="id_libro" name="id_libro" required><br><br>
+
+        <label for="fecha_prestamo">Fecha de Préstamo:</label><br>
+        <input type="date" id="fecha_prestamo" name="fecha_prestamo" required><br><br>
+
+        <label for="fecha_devolucion">Fecha de Devolución:</label><br>
+        <input type="date" id="fecha_devolucion" name="fecha_devolucion" required><br><br>
+
+        <button type="submit">Registrar Préstamo</button> 
+        
+        <!-- Botón para ver registros -->
+        <button type="button" class="btn-ver-registros" onclick="window.location.href='ver_registros_prestamos.php'">Ver Registros</button>
+    </form>
+
+    <!-- Botón Regresar a la Página Principal -->
+    <a href="http://localhost/chocloteca/" class="btn-regresar-home">Regresar a la Página Principal</a>
+</body>
+</html>

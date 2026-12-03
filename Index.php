@@ -27,9 +27,9 @@ if (isset($_GET['page'])) {
         } else {
             echo "El archivo formulario_eliminar.html no existe.";
         }
-    } elseif ($page == "Actualizar_registros") { 
-        if (file_exists("Actualizar_registros.php")) {
-            include "Actualizar_registros.php";
+    } elseif ($page == "Actualizar_libros") { 
+        if (file_exists("Actualizar_libros.html")) {
+            include "Actualizar_libros.html";
         } else {
             echo "El archivo Actualizar_registros.php no existe.";
         }
@@ -37,7 +37,6 @@ if (isset($_GET['page'])) {
         echo "Página no encontrada.";
     }
 } else {
-    echo "Página inicial.<br>";
     include "home.php";
     include "conexion.php";
 }

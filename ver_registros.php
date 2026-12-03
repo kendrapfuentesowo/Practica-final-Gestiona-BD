@@ -14,6 +14,20 @@ if (!mysqli_query($con,$DB)) {
     die("Error en la conexion a la base: " . mysqli_error($con));
     }
 
+//Al haber realizado la base desde el codigo, se realiza la tabla desde aqui y se retifica
+// Modifique para que ID sea la primera columna y no la ultima
+$alumnos = "CREATE TABLE IF NOT EXISTS alumnos (
+ID VARCHAR (50),
+nombre VARCHAR (50),
+semestre VARCHAR (50),
+grupo VARCHAR (50),
+especialidad VARCHAR (50),
+PRIMARY KEY (ID)
+)";
+
+if (!mysqli_query($con,$alumnos)) {  
+    die("Error en la creacion de la tabla: " . mysqli_error($con));
+    }
 //Al modificar el orden y las columnas, se modifica esta linea
 $sql = "SELECT ID, nombre, semestre, grupo, especialidad FROM alumnos";
 $result = mysqli_query($con, $sql);
@@ -22,7 +36,6 @@ if ($result === false) {
     die("Error en la consulta: " . mysqli_error($con));
 }
 ?>
-<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">

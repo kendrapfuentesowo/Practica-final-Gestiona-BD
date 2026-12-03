@@ -2,124 +2,173 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <!-- Adapta el ancho al dispositivo móvil/escritorio y evita el zoom inicial -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Formulario de Préstamos</title>
+
+    <!-- Fuentes de Google Fonts: Rozha One para títulos y Lato para textos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Rozha+One&display=swap" rel="stylesheet">
+
     <style>
+        /* --- ESTILOS GENERALES Y CENTRADO DE LA PÁGINA --- */
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f9; /* Fondo claro */
-            color: #333; /* Texto oscuro */
+            font-family: 'Lato', Arial, sans-serif;
+            background-color: #3B0F39; /* Fondo morado oscuro principal */
+            color: #2d1b2c; /* Texto oscuro con matiz morado */
             margin: 0;
             padding: 0;
+
+            /* Flexbox para centrar todo el contenido en pantalla */
             display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
+            flex-direction: column; /* Apila h1, form y el enlace en columna */
+            align-items: center; /* Centra horizontalmente */
+            justify-content: center; /* Centra verticalmente */
+            min-height: 100vh; /* Ocupa al menos el 100% de la altura visible */
         }
 
-        h2 {
-            color: #1e90ff; /* Azul tecnológico */
+        h1 {
+            font-family: 'Rozha One', Georgia, serif;
+            color: #ffffff; /* Blanco principal */
             text-align: center;
         }
 
+        /* --- TARJETA DEL FORMULARIO --- */
         form {
             background-color: #ffffff; /* Fondo blanco */
             padding: 20px;
             border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra suave */
-            max-width: 400px;
-            width: 100%;
-            text-align: center;
+            border-top: 4px solid #3B0F39; /* Acento superior en el color principal */
+            box-shadow: 0 4px 8px rgba(59, 15, 57, 0.14); /* Sombra suave con matiz #3B0F39 */
+            max-width: 400px; /* Tope máximo de ancho en pantallas grandes */
+            width: 100%; /* Ocupa todo el ancho disponible hasta los 400px */
+            margin-bottom: 20px;
+            text-align: left; /* Alinea etiquetas y campos a la izquierda dentro de la tarjeta */
+            /* Nota: aquí no se puso box-sizing: border-box, por lo que el padding de 20px se suma al ancho */
         }
 
         label {
+            font-family: 'Lato', Arial, sans-serif;
             font-weight: bold;
-            color: #555;
+            color: #4d354c;
         }
 
+        /* --- CAMPOS DE TEXTO Y FECHA --- */
+        /* Aplica a ambos tipos de input usando selector por atributo */
         input[type="text"],
         input[type="date"] {
+            font-family: 'Lato', Arial, sans-serif;
+            /* Resta 20px al 100% para compensar padding/bordes y evitar desbordamiento */
             width: calc(100% - 20px);
             padding: 10px;
             margin: 8px 0;
-            border: 1px solid #ccc;
+            border: 1px solid #d4c4d3;
             border-radius: 4px;
             font-size: 14px;
         }
 
+        /* Estado :focus -> cuando el usuario hace clic o escribe dentro del input */
         input[type="text"]:focus,
         input[type="date"]:focus {
-            border-color: #1e90ff; /* Azul al enfocar */
-            outline: none;
-            box-shadow: 0 0 5px rgba(30, 144, 255, 0.5);
+            border-color: #3B0F39; /* Borde morado oscuro al enfocar */
+            outline: none; /* Quita el contorno por defecto del navegador */
+            /* Resplandor suave alrededor del campo activo (59, 15, 57 en RGB) */
+            box-shadow: 0 0 5px rgba(59, 15, 57, 0.35);
         }
 
+        /* --- BOTONES --- */
         button {
-            background-color: #1e90ff; /* Azul tecnológico */
+            font-family: 'Lato', Arial, sans-serif;
+            background-color: #3B0F39; /* Botón principal en morado oscuro */
             color: white;
-            padding: 10px 20px;
+            padding: 10px 15px;
             border: none;
             border-radius: 4px;
             font-size: 16px;
-            cursor: pointer;
+            cursor: pointer; /* Cambia el cursor a manita */
+            /* Suaviza cambios de color en 0.3s (usado principalmente en :hover) */
             transition: background-color 0.3s ease;
-            margin-top: 10px;
         }
 
+        /* Estado :hover -> cuando pasas el cursor por encima del botón */
         button:hover {
-            background-color: #1c86ee; /* Azul más oscuro al pasar el mouse */
+            background-color: #5c1959; /* Tono morado más claro para notar el hover sobre #3B0F39 */
         }
 
+        /* Contenedor de los botones principales del formulario */
+        .actions {
+            display: flex; /* Coloca los botones en fila */
+            justify-content: center; /* Centra los botones horizontalmente */
+            align-items: center; /* Alinea verticalmente al centro */
+            gap: 10px; /* Espacio uniforme entre botones */
+            margin-top: 12px; /* Separa el bloque de botones del último campo */
+        }
+
+        /* Botón secundario ("Ver Registros") en tono complementario oscuro */
         .btn-ver-registros {
-            background-color: #32cd32; /* Verde para el botón de ver registros */
-            margin-top: 15px;
+            background-color: #261b25; /* Morado carbón oscuro para diferenciar la acción secundaria */
         }
 
         .btn-ver-registros:hover {
-            background-color: #28a828; /* Verde más oscuro */
+            background-color: #3B0F39; /* Resalta con el morado principal al pasar el mouse */
         }
 
+        /* Enlace estilizado como botón para volver al inicio */
         .btn-regresar-home {
-            background-color: #ff6347; /* Rojo para el botón de regreso */
-            color: white;
+            font-family: 'Lato', Arial, sans-serif;
+            background-color: #ffffff; /* Fondo blanco */
+            color: #3B0F39; /* Letras en morado #3B0F39 */
             padding: 10px 15px;
             border-radius: 4px;
             font-size: 16px;
             cursor: pointer;
+            /* Necesario porque <a> es inline por defecto y no respeta bien margin-top/padding vertical */
             display: inline-block;
-            text-decoration: none;
+            text-decoration: none; /* Quita el subrayado típico de los enlaces */
             margin-top: 20px;
-            transition: background-color 0.3s ease;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
 
         .btn-regresar-home:hover {
-            background-color: #e55347; /* Rojo más oscuro */
+            background-color: #f0e6f0; /* Morado muy suave al pasar el mouse */
+            color: #3B0F39;
         }
     </style>
 </head>
+
 <body>
-    <h2>Registrar Préstamo de Libro</h2>
+    <!-- Título principal centrado arriba del formulario -->
+    <h1>Registrar Préstamo de Libro</h1>
+
+    <!-- Envía los datos vía POST al script PHP "registrar_prestamo.php" al hacer submit -->
     <form action="registrar_prestamo.php" method="post">
+        <!-- "for" enlaza la etiqueta con el "id" del input para accesibilidad y clic -->
+        <!-- "name" es la clave con la que PHP leerá el dato en $_POST['id_alumno'] -->
         <label for="id_alumno">ID Alumno:</label><br>
-        <input type="text" id="id_alumno" name="id_alumno" required><br><br>
+        <input type="text" id="id_alumno" name="id_alumno" required><br>
 
         <label for="id_libro">ID Libro:</label><br>
-        <input type="text" id="id_libro" name="id_libro" required><br><br>
+        <input type="text" id="id_libro" name="id_libro" required><br>
 
+        <!-- "required" impide enviar el formulario vacío; el selector date abre el calendario del navegador -->
         <label for="fecha_prestamo">Fecha de Préstamo:</label><br>
-        <input type="date" id="fecha_prestamo" name="fecha_prestamo" required><br><br>
+        <input type="date" id="fecha_prestamo" name="fecha_prestamo" required><br>
 
         <label for="fecha_devolucion">Fecha de Devolución:</label><br>
-        <input type="date" id="fecha_devolucion" name="fecha_devolucion" required><br><br>
+        <input type="date" id="fecha_devolucion" name="fecha_devolucion" required><br>
 
-        <button type="submit">Registrar Préstamo</button> 
-        
-        <!-- Botón para ver registros -->
-        <button type="button" class="btn-ver-registros" onclick="window.location.href='ver_registros_prestamos.php'">Ver Registros</button>
+        <!-- Fila de botones -->
+        <div class="actions">
+            <!-- type="submit" dispara el envío del <form> hacia registrar_prestamo.php -->
+            <button type="submit">Registrar Préstamo</button>
+
+            <!-- type="button" evita enviar el form; onclick redirige a la vista de registros -->
+            <button type="button" class="btn-ver-registros" onclick="window.location.href='ver_registros_prestamos.php'">Ver Registros</button>
+        </div>
     </form>
 
-    <!-- Botón Regresar a la Página Principal -->
-    <a href="http://localhost/chocloteca/" class="btn-regresar-home">Regresar a la Página Principal</a>
+    <!-- Botón Regresar a la Página Principal (enlace al home del proyecto) -->
+    <a href="http://localhost/kaper/" class="btn-regresar-home">Regresar a la Página Principal</a>
 </body>
 </html>

@@ -1,0 +1,50 @@
+<body>
+    <h1>Registros de Libros</h1>
+    <table>
+        <thead>
+            <tr>
+            <!--Modifique el orden. No pasar por alto-->
+                <th>ID Libro</th>
+                <th>Nombre del Libro</th>
+                <th>Editorial</th>
+                <th>Genero</th>
+                <th>Fecha de lanzamiento</th>
+                <th>Estanteria</th>
+                <th>Fila</th>
+                <th>Columna</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php
+            // Verificar si hay registros
+            if (mysqli_num_rows($result) > 0) {
+                while ($row = mysqli_fetch_assoc($result)) {
+                    // Ajustar el orden al proporcionado
+                    //Modifique el orden. No pasar por alto
+                    echo "<tr>";
+                    echo "<td>" . htmlspecialchars($row['ID_Libro']) . "</td>";
+                    echo "<td>" . htmlspecialchars($row['Nombre']) . "</td>";
+                    echo "<td>" . htmlspecialchars($row['Editorial']) . "</td>";
+                    echo "<td>" . htmlspecialchars($row['Genero']) . "</td>";
+                    echo "<td>" . htmlspecialchars($row['Fecha']) . "</td>";
+                    echo "<td>" . htmlspecialchars($row['Estanteria']) . "</td>";
+                    echo "<td>" . htmlspecialchars($row['Fila']) . "</td>";
+                    echo "<td>" . htmlspecialchars($row['Columna']) . "</td>";
+                    echo "</tr>";
+                }
+            } else {
+                echo "<tr><td colspan='5'>No hay registros disponibles.</td></tr>";
+            }
+            ?>
+        </tbody>
+    </table>
+
+    <!-- Botón para volver al formulario -->
+    <button onclick="window.location.href='formulario_libro.html';">Volver al formulario</button>
+
+</body>
+</html>
+<?php
+// Cerrar la conexión
+mysqli_close($con);
+?>
